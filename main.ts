@@ -2,9 +2,19 @@ const input = document.querySelector("#taskInput") as HTMLInputElement;
 const button = document.querySelector("#addBtn") as HTMLButtonElement;
 const list = document.querySelector("#taskList") as HTMLUListElement;
 const output = document.querySelector("#output") as HTMLDivElement;
+const items = document.querySelectorAll("#taskList li");
+const cleanB = document.getElementById("cleanButton");
 
 button.addEventListener("click", () => {
-  const taskText: string = input.value;
+let taskText: string = input.value;
+
+  for (let i = 0; i < items.length; i++) { // faz com que caso a tarefa já exista, o user receba um alert e nao seja adicionado à lista
+    if(items[i].textContent == taskText){
+      alert("Tarefa já existe");
+      input.value = "";
+      taskText  = "";
+    }
+  }
 
   if (taskText === "") {
     return;
@@ -12,39 +22,50 @@ button.addEventListener("click", () => {
 
   const li = document.createElement("li");
   li.textContent = taskText;
-
   list.appendChild(li);
   input.value = "";
 
 });
 
-interface Tarefa {
-  id: number;
-  titulo: string;
-  concluida?: boolean;
+type Department = "Vendas" | "Marketing" | "IT";
+
+interface Task {
+  user: string;
+  task: string;
+  department:Department;
+  concluded: boolean;
+  conclusion_date? : Date;
 }
 
-class TarefaClass implements Tarefa{
-  id: number;
-  titulo: string;
-  concluida: boolean;
+class TaskClass implements Task{
+  user: string;
+  task: string;
+  department: Department;
+  concluded: boolean;
+  conclusion_date? : Date;
 
-  constructor(id: number, titulo: string, concluida: boolean){
-    this.id = id;
-    this.titulo = titulo;
-    this.concluida = concluida;
+  constructor(user: string, task: string,department:Department){
+    this.user = user;
+    this.task = task;
+    this.department = department;
+    this.concluded = false;
   }
 }
 
- const listaTarefas : Tarefa[] = [];
+ const listTask : Task[] = [];
 
  const el = document.getElementById("taskList");
 
  if (el) {
-  listaTarefas.forEach(tarefa => {
+  listTask.forEach(tarefa => {
     const li = document.createElement("li");
-    li.textContent = tarefa.titulo;
+    li.textContent = tarefa.task;
     el.appendChild(li);
-    console.log(tarefa.titulo);
+    console.log(tarefa.task);
   });
 };
+
+function myFunction() {
+  document.getElementById("taskList").innerHTML = "";
+}
+
